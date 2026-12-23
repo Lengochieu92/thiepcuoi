@@ -260,13 +260,18 @@ function initGallery() {
 
 // 7. Inline RSVP
 function initRsvp() {
-  let attend = "yes";
+  let attend = "";
+  const SEND_LABEL = "➤ GỬI XÁC NHẬN";
+  const submitBtn = document.querySelector(".rsvp-submit-btn");
   const toggleBtns = document.querySelectorAll(".rsvp-toggle-btn");
   toggleBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
-      toggleBtns.forEach((b) => b.classList.remove("is-selected"));
-      btn.classList.add("is-selected");
+      toggleBtns.forEach((b) => {
+        b.classList.toggle("is-selected", b === btn);
+        b.setAttribute("aria-pressed", String(b === btn));
+      });
       attend = btn.dataset.attend;
+      submitBtn.textContent = SEND_LABEL; // đổi ý sau khi gửi thì phải bấm gửi lại
     });
   });
 
@@ -280,13 +285,19 @@ function initRsvp() {
       showToast("Vui lòng nhập họ và tên của bạn");
       return;
     }
-    const btn = e.target.querySelector(".rsvp-submit-btn");
-    const label = btn.textContent;
-    btn.disabled = true;
-    btn.textContent = "Đang gửi...";
+    if (window.hasBadWords?.(name)) {
+      showToast("Tên có từ chưa phù hợp, bạn sửa lại giúp nhé");
+      return;
+    }
+    if (!attend) {
+      showToast("Bạn chọn giúp có đến được không nhé");
+      return;
+    }
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Đang gửi...";
     const ok = await sendSheet({ type: "rsvp", guest: GUEST, name, attend });
-    btn.disabled = false;
-    btn.textContent = ok ? "✓ ĐÃ GỬI XÁC NHẬN" : label;
+    submitBtn.disabled = false;
+    submitBtn.textContent = ok ? "✓ ĐÃ GỬI XÁC NHẬN" : SEND_LABEL;
     showToast(ok
       ? (attend === "yes" ? "Cảm ơn bạn, hẹn gặp bạn ngày 17.01!" : "Cảm ơn bạn đã báo cho chúng mình!")
       : "Chưa gửi được, bạn nhắn trực tiếp giúp chúng mình nhé!");
@@ -330,17 +341,25 @@ function initWishes() {
     chip.textContent = text;
     chip.addEventListener("click", () => {
       wishInput.value = text;
+      wishError.textContent = "";
     });
     chipsWrap.appendChild(chip);
   });
 
   document.getElementById("open-wishes-modal-btn").addEventListener("click", () => dialog.showModal());
 
+  const wishError = document.getElementById("wish-error");
+  document.getElementById("wishes-form").addEventListener("input", () => { wishError.textContent = ""; });
   document.getElementById("wishes-form").addEventListener("submit", (e) => {
     e.preventDefault();
     const name = document.getElementById("wish-author-input").value.trim();
     const text = wishInput.value.trim();
     if (!name || !text) return;
+    if (window.hasBadWords?.(`${name}\n${text}`)) {
+      wishError.textContent = "Lời chúc có từ chưa phù hợp, bạn sửa lại giúp chúng mình nhé.";
+      wishInput.focus();
+      return;
+    }
     const saved = JSON.parse(localStorage.getItem("invella_wishes") || "[]");
     saved.unshift({ name, text });
     localStorage.setItem("invella_wishes", JSON.stringify(saved));

@@ -644,15 +644,15 @@ Trân trọng cảm ơn!</div>
             <p class="rsvp-sub">Sự hiện diện của bạn là niềm vinh hạnh của gia đình chúng tôi</p>
             <div class="rsvp-sep"><span class="diamond"></span></div>
             <form id="inline-rsvp-form" class="rsvp-form">
-              <div class="rsvp-toggles">
-                <button type="button" class="rsvp-toggle-btn is-selected" data-attend="yes">✓ Sẽ tham dự</button>
-                <button type="button" class="rsvp-toggle-btn" data-attend="no">✕ Không thể đến</button>
-              </div>
               <div class="rsvp-input-wrap">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                   <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>
                 </svg>
                 <input type="text" id="inline-rsvp-name" placeholder="Họ và tên của bạn" required />
+              </div>
+              <div class="rsvp-toggles">
+                <button type="button" class="rsvp-toggle-btn" aria-pressed="false" data-attend="yes">Sẽ tham dự</button>
+                <button type="button" class="rsvp-toggle-btn" aria-pressed="false" data-attend="no">Không thể đến</button>
               </div>
               <button type="submit" class="rsvp-submit-btn">➤ GỬI XÁC NHẬN</button>
             </form>
@@ -726,6 +726,7 @@ Trân trọng cảm ơn!</div>
       <input type="text" id="wish-author-input" class="sheet-input" placeholder="Tên của bạn*" required />
       <div class="wish-chips" id="wish-chips"></div>
       <textarea id="wish-text-input" class="sheet-textarea" rows="3" maxlength="280" placeholder="Viết lời chúc tốt đẹp gửi đến Quỳnh Anh & Anh Tuấn..." required></textarea>
+      <p id="wish-error" class="form-error" role="alert"></p>
       <button type="submit" class="sheet-submit">Gửi lời chúc</button>
     </form>
   </dialog>
@@ -765,6 +766,7 @@ Trân trọng cảm ơn!</div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+  <script src="./loc-tu.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>
