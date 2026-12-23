@@ -356,7 +356,7 @@ function initWishes() {
     const text = wishInput.value.trim();
     if (!name || !text) return;
     if (window.hasBadWords?.(`${name}\n${text}`)) {
-      wishError.textContent = "Lời chúc có từ chưa phù hợp, bạn sửa lại giúp chúng mình nhé.";
+      wishError.textContent = "Lời chúc có từ chưa vui hoặc chưa phù hợp, bạn viết lại giúp chúng mình nhé.";
       wishInput.focus();
       return;
     }
