@@ -1,8 +1,9 @@
 const DESIGN_WIDTH = 390;
 const DESIGN_HEIGHT = 7323;
-// Google Sheet nhận xác nhận: địa chỉ ứng dụng web (Apps Script) và link mở Sheet
+// Google Sheet nhận xác nhận: địa chỉ ứng dụng web (Apps Script).
+// Không ghi link Sheet ở đây: khách nào cũng tải được file này
 const SHEET_API = "https://script.google.com/macros/s/AKfycbzhOU_v6zogbcD0WSsmqJSUzcRXLpS-6kWtPQcSq4m7Dv5xLHWQK8uVgv9cqEO_buMh/exec";
-const SHEET_VIEW = "https://docs.google.com/spreadsheets/d/1q_mNoYIIm8ta4jabQIwSoQPGmqONY6d4CGfwrB6eZ2E/edit";
+const SHEET_VIEW = "https://docs.google.com/spreadsheets/";
 
 const cleanName = (s) => String(s || "").replace(/\s+/g, " ").trim().slice(0, 60);
 const GUEST = cleanName(new URLSearchParams(window.location.search).get("khach"));
