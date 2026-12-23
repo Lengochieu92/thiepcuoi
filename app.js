@@ -145,13 +145,16 @@ function initAudioAndSplash() {
 
   function closeSplash(playMusic) {
     if (playMusic) tryPlay();
+    if (splash.classList.contains("is-closing")) return;
     splash.classList.add("is-closing");
+    initMotionObserver(); // chạy sau khi phong bì tan, không thì hiệu ứng ở bìa diễn xong lúc còn bị che
     setTimeout(() => splash.classList.add("hidden"), 500);
   }
 
   const params = new URLSearchParams(window.location.search);
   if (params.get("open") === "1") {
     splash.classList.add("hidden");
+    initMotionObserver();
   } else {
     document.getElementById("wax-seal-btn").addEventListener("click", () => {
       if (splash.classList.contains("is-open")) return;
@@ -455,7 +458,6 @@ document.addEventListener("DOMContentLoaded", () => {
   updateCanvasScale();
   window.addEventListener("resize", updateCanvasScale);
   initGuestName();
-  initMotionObserver();
   initPetals();
   initAudioAndSplash();
   initAutoScroll();
