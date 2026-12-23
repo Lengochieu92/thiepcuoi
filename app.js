@@ -1,6 +1,26 @@
 const DESIGN_WIDTH = 390;
 const DESIGN_HEIGHT = 7323;
-const WEDDING_TARGET = new Date("2027-01-18T09:00:00+07:00");
+// Google Sheet nhận xác nhận: địa chỉ ứng dụng web (Apps Script) và link mở Sheet
+const SHEET_API = "https://script.google.com/macros/s/AKfycbzhOU_v6zogbcD0WSsmqJSUzcRXLpS-6kWtPQcSq4m7Dv5xLHWQK8uVgv9cqEO_buMh/exec";
+const SHEET_VIEW = "https://docs.google.com/spreadsheets/d/1q_mNoYIIm8ta4jabQIwSoQPGmqONY6d4CGfwrB6eZ2E/edit";
+
+const cleanName = (s) => String(s || "").replace(/\s+/g, " ").trim().slice(0, 60);
+const GUEST = cleanName(new URLSearchParams(window.location.search).get("khach"));
+
+// Chủ thiệp vào bằng link gốc riêng đặt trong vercel.json; mọi đường dẫn khác trang chủ đều là link đó
+const OWNER = !/^\/(index\.html)?$/.test(window.location.pathname);
+
+async function sendSheet(data) {
+  if (!SHEET_API) return false;
+  try {
+    const res = await fetch(SHEET_API, { method: "POST", body: JSON.stringify(data) });
+    return (await res.json()).ok === true;
+  } catch {
+    return false;
+  }
+}
+
+const WEDDING_TARGET = new Date("2027-01-17T10:30:00+07:00");
 
 const GALLERY_PHOTOS = Array.from({ length: 10 }, (_, i) => {
   const num = String(i + 1).padStart(2, "0");
@@ -10,15 +30,14 @@ const GALLERY_PHOTOS = Array.from({ length: 10 }, (_, i) => {
 const PRESET_WISHES = [
   "Chúc hai bạn trăm năm hạnh phúc!",
   "Mãi yêu thương và đồng hành bên nhau nhé!",
-  "Chúc mừng ngày trọng đại của Minh Quân & Thu Hà!",
+  "Chúc mừng ngày trọng đại của Quỳnh Anh & Anh Tuấn!",
   "Sớm có tin vui cho cả nhà nhé!",
   "Gia đình nhỏ luôn ngập tràn tiếng cười!",
 ];
 
 const INITIAL_BUBBLE_WISHES = [
-  { name: "Minh Anh", text: "Chúc Minh Quân & Thu Hà trăm năm hạnh phúc!" },
-  { name: "Hoàng Nam", text: "Mãi bên nhau và thật hạnh phúc nhé hai bạn!" },
-  { name: "Lan Phương", text: "Đẹp đôi quá! Chúc ngày cưới thật trọn vẹn!" },
+  { name: "Quỳnh Anh & Anh Tuấn", text: "Cảm ơn bạn đã ghé thăm thiệp của chúng mình!" },
+  { name: "Quỳnh Anh & Anh Tuấn", text: "Hẹn gặp bạn ngày 17.01.2027 tại Hải Phòng nhé!" },
 ];
 
 function showToast(msg) {
@@ -33,11 +52,24 @@ function showToast(msg) {
 function updateCanvasScale() {
   const viewport = document.getElementById("canvas-viewport");
   const root = document.getElementById("canvas-root");
-  const targetW = Math.min(window.innerWidth, 450);
+  const targetW = Math.min(document.documentElement.clientWidth, 450);
   const scale = targetW / DESIGN_WIDTH;
   viewport.style.width = `${(DESIGN_WIDTH * scale).toFixed(2)}px`;
   viewport.style.height = `${(DESIGN_HEIGHT * scale).toFixed(2)}px`;
   root.style.transform = `scale(${scale.toFixed(4)})`;
+}
+
+// Tên khách mời trên link: ?khach=Anh+Minh
+function initGuestName() {
+  const el = document.getElementById("guest-name");
+  if (GUEST) el.textContent = GUEST;
+  const fit = () => {
+    let size = 20;
+    el.style.fontSize = "";
+    while (el.offsetWidth > 236 && size > 11) el.style.fontSize = `${(size -= 0.5)}px`;
+  };
+  fit();
+  document.fonts?.ready.then(fit);
 }
 
 // 1. Scroll-Reveal Motion (.html-motion data-wait="1" -> data-on="1")
@@ -114,14 +146,20 @@ function initAudioAndSplash() {
   function closeSplash(playMusic) {
     if (playMusic) tryPlay();
     splash.classList.add("is-closing");
-    setTimeout(() => splash.classList.add("hidden"), 650);
+    setTimeout(() => splash.classList.add("hidden"), 500);
   }
 
   const params = new URLSearchParams(window.location.search);
   if (params.get("open") === "1") {
     splash.classList.add("hidden");
   } else {
-    document.getElementById("wax-seal-btn").addEventListener("click", () => closeSplash(true));
+    document.getElementById("wax-seal-btn").addEventListener("click", () => {
+      if (splash.classList.contains("is-open")) return;
+      splash.classList.add("is-open");
+      tryPlay();
+      // Chờ ảnh trồi ra hết (2s) và để khách kịp xem rồi mới vào thiệp.
+      setTimeout(() => closeSplash(false), 3450);
+    });
     document.getElementById("skip-splash-btn").addEventListener("click", () => closeSplash(false));
   }
 }
@@ -154,12 +192,13 @@ function initAutoScroll() {
   });
 }
 
-// 5. Live Countdown (updates SVG <text> nodes)
+// 5. Live Countdown (SVG trong thiệp + các ô [data-cd] ở intro)
 function initCountdown() {
   const dEl = document.getElementById("cd-days");
   const hEl = document.getElementById("cd-hours");
   const mEl = document.getElementById("cd-mins");
   const sEl = document.getElementById("cd-secs");
+  const introEls = document.querySelectorAll("[data-cd]");
   const pad = (n) => String(n).padStart(2, "0");
 
   function tick() {
@@ -168,6 +207,8 @@ function initCountdown() {
     hEl.textContent = pad(Math.floor((diff % 86400000) / 3600000));
     mEl.textContent = pad(Math.floor((diff % 3600000) / 60000));
     sEl.textContent = pad(Math.floor((diff % 60000) / 1000));
+    const now = { d: dEl, h: hEl, m: mEl, s: sEl };
+    introEls.forEach((el) => { el.textContent = now[el.dataset.cd].textContent; });
   }
   tick();
   setInterval(tick, 1000);
@@ -226,16 +267,26 @@ function initRsvp() {
     });
   });
 
-  document.getElementById("inline-rsvp-form").addEventListener("submit", (e) => {
+  const nameInput = document.getElementById("inline-rsvp-name");
+  if (GUEST) nameInput.value = GUEST;
+
+  document.getElementById("inline-rsvp-form").addEventListener("submit", async (e) => {
     e.preventDefault();
-    const name = document.getElementById("inline-rsvp-name").value.trim();
+    const name = cleanName(nameInput.value);
     if (!name) {
       showToast("Vui lòng nhập họ và tên của bạn");
       return;
     }
-    localStorage.setItem("invella_rsvp", JSON.stringify({ name, attend, at: new Date().toISOString() }));
-    document.getElementById("inline-rsvp-name").value = "";
-    showToast("Cảm ơn bạn đã xác nhận tham dự!");
+    const btn = e.target.querySelector(".rsvp-submit-btn");
+    const label = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = "Đang gửi...";
+    const ok = await sendSheet({ type: "rsvp", guest: GUEST, name, attend });
+    btn.disabled = false;
+    btn.textContent = ok ? "✓ ĐÃ GỬI XÁC NHẬN" : label;
+    showToast(ok
+      ? (attend === "yes" ? "Cảm ơn bạn, hẹn gặp bạn ngày 17.01!" : "Cảm ơn bạn đã báo cho chúng mình!")
+      : "Chưa gửi được, bạn nhắn trực tiếp giúp chúng mình nhé!");
   });
 }
 
@@ -294,7 +345,8 @@ function initWishes() {
     e.target.reset();
     bubbleIdx = 0;
     cycleBubble();
-    showToast("Đã gửi lời chúc của bạn!");
+    sendSheet({ type: "wish", name, text }).then((ok) =>
+      showToast(ok ? "Đã gửi lời chúc của bạn!" : "Lời chúc chưa gửi được tới cô dâu chú rể"));
   });
 
   const heartCountEl = document.getElementById("heart-count");
@@ -315,8 +367,8 @@ function initGiftAndShare() {
   document.getElementById("bar-gift-btn").addEventListener("click", () => giftDlg.showModal());
 
   document.getElementById("copy-stk-btn").addEventListener("click", () => {
-    navigator.clipboard?.writeText("1026888888").catch(() => {});
-    showToast("Đã sao chép STK: 1026888888");
+    navigator.clipboard?.writeText("").catch(() => {});
+    showToast("Đã sao chép STK: ");
   });
 
   document.getElementById("download-qr-btn").addEventListener("click", async () => {
@@ -335,17 +387,58 @@ function initGiftAndShare() {
     }
   });
 
+  // Mở trên máy thì link vẫn trỏ về trang thật; không mang theo tên khách đang xem
+  const shareBase = window.location.protocol === "https:"
+    ? `${window.location.origin}/`
+    : "https://thiepcuoi-drab.vercel.app/";
   const shareDlg = document.getElementById("share-dialog");
-  document.getElementById("share-open-btn").addEventListener("click", () => {
-    const url = encodeURIComponent(window.location.href);
-    document.getElementById("share-qr-img").src =
-      `https://api.qrserver.com/v1/create-qr-code/?size=280x280&ecc=H&data=${url}`;
-    shareDlg.showModal();
-  });
+  const guestInput = document.getElementById("share-guest");
+  // Khách chỉ chia sẻ link chung; ô nhập tên và danh sách khách chỉ hiện với chủ thiệp
+  document.querySelectorAll(".owner-only").forEach((el) => el.classList.toggle("hidden", !OWNER));
+  const viewLink = document.getElementById("owner-sheet");
+  if (SHEET_VIEW) viewLink.href = SHEET_VIEW;
+  else viewLink.classList.add("hidden");
+  const guest = () => (OWNER ? cleanName(guestInput.value) : "");
+  const shareUrl = () => (guest() ? `${shareBase}?${new URLSearchParams({ khach: guest() })}` : shareBase);
 
-  document.getElementById("copy-url-btn").addEventListener("click", () => {
-    navigator.clipboard?.writeText(window.location.href).catch(() => {});
-    showToast("Đã sao chép liên kết thiệp!");
+  function renderShare() {
+    const qrImg = document.getElementById("share-qr-img");
+    document.getElementById("share-desc").textContent = guest()
+      ? `Thiệp sẽ ghi: Trân trọng kính mời ${guest()}`
+      : OWNER
+        ? "Nhập tên để thiệp ghi đúng tên khách, hoặc bỏ trống để gửi chung."
+        : "Quét mã QR hoặc sao chép liên kết để chia sẻ thiệp";
+    // Tạo mã QR ngay trên máy khách, không gửi tên khách cho dịch vụ ngoài
+    qrImg.classList.toggle("hidden", !window.qrcode);
+    if (!window.qrcode) return;
+    const qr = window.qrcode(0, "M");
+    qr.addData(shareUrl());
+    qr.make();
+    qrImg.src = qr.createDataURL(6, 12);
+  }
+
+  document.getElementById("share-open-btn").addEventListener("click", () => {
+    guestInput.value = "";
+    renderShare();
+    shareDlg.showModal();
+    if (!window.qrcode) {
+      const s = document.createElement("script");
+      s.src = "https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js";
+      s.onload = renderShare;
+      document.head.appendChild(s);
+    }
+  });
+  guestInput.addEventListener("input", renderShare);
+
+  document.getElementById("copy-url-btn").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(shareUrl());
+      if (guest()) sendSheet({ type: "invite", guest: guest() });
+      shareDlg.close();
+      showToast(guest() ? `Đã sao chép link mời ${guest()}` : "Đã sao chép liên kết thiệp!");
+    } catch {
+      window.prompt("Trình duyệt chặn sao chép. Bạn chép ở đây:", shareUrl());
+    }
   });
 
   document.querySelectorAll("[data-close]").forEach((btn) => {
@@ -361,6 +454,7 @@ function initGiftAndShare() {
 document.addEventListener("DOMContentLoaded", () => {
   updateCanvasScale();
   window.addEventListener("resize", updateCanvasScale);
+  initGuestName();
   initMotionObserver();
   initPetals();
   initAudioAndSplash();

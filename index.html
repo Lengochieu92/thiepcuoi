@@ -3,11 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Thiệp Cưới Minh Quân &amp; Thu Hà — Tone Hồng Pastel</title>
+  <title>Báo Hỷ Quỳnh Anh &amp; Anh Tuấn · 17.01.2027</title>
+  <meta name="description" content="Trân trọng kính mời bạn đến chung vui lúc 10:30, Chủ nhật 17.01.2027 tại Nhà khách BTL Vùng 1 Hải Quân, Hải Phòng." />
+  <!-- Đổi tên miền thì sửa og:url và og:image -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:url" content="https://thiepcuoi-drab.vercel.app/" />
+  <meta property="og:title" content="Báo Hỷ Quỳnh Anh &amp; Anh Tuấn" />
+  <meta property="og:description" content="Trân trọng kính mời bạn đến chung vui lúc 10:30, Chủ nhật 17.01.2027 tại Nhà khách BTL Vùng 1 Hải Quân, Hải Phòng." />
+  <meta property="og:image" content="https://thiepcuoi-drab.vercel.app/assets/og-thiep-cuoi.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Allura&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Great+Vibes&family=Taviraj:ital,wght@0,400;0,700;1,400&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Allura&family=Alex+Brush&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Great+Vibes&family=Taviraj:ital,wght@0,400;0,500;0,700;1,400&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="./styles.css" />
@@ -17,89 +28,26 @@
   <div id="petal-layer" class="petal-layer" aria-hidden="true"></div>
 
   <!-- Background Audio -->
-  <audio id="bg-audio" loop preload="auto" src="./assets/audio/wedding-song.m4a"></audio>
+  <audio id="bg-audio" loop preload="none" src="./assets/audio/nhac-cuoi.m4a"></audio>
 
-  <!-- 1. Envelope Splash Screen -->
-  <div id="envelope-splash" class="envelope-splash" role="dialog" aria-modal="true" aria-label="Mở thiệp">
-    <div class="envelope-paper">
-      <svg class="envelope-grain" aria-hidden="true">
-        <filter id="paper-noise">
-          <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" />
-          <feColorMatrix type="saturate" values="0" />
-        </filter>
-        <rect width="100%" height="100%" filter="url(#paper-noise)" opacity="0.12" />
-      </svg>
+  <!-- 1. Intro: phong bì mở ra ảnh cưới -->
+  <div id="envelope-splash" class="intro" role="dialog" aria-modal="true" aria-label="Mở thiệp">
+    <button type="button" id="skip-splash-btn" class="splash-skip-btn">Bỏ qua</button>
 
-      <div class="envelope-flap-wrap">
-        <div class="envelope-flap"></div>
-      </div>
-      <div class="envelope-pocket"></div>
-
-      <!-- 3 Vintage Perforated Postage Stamps + Postmark (Top-Right) -->
-      <div class="splash-stamps" aria-hidden="true">
-        <div class="stamp stamp-1">
-          <div class="stamp-inner" style="background: #617457;">
-            <svg viewBox="0 0 24 24" fill="#f7eed7"><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="6.5" r="2.6"/><circle cx="12" cy="17.5" r="2.6"/><circle cx="6.5" cy="12" r="2.6"/><circle cx="17.5" cy="12" r="2.6"/><circle cx="8.1" cy="8.1" r="2.2"/><circle cx="15.9" cy="8.1" r="2.2"/><circle cx="8.1" cy="15.9" r="2.2"/><circle cx="15.9" cy="15.9" r="2.2"/></svg>
-          </div>
-        </div>
-        <div class="stamp stamp-2">
-          <div class="stamp-inner" style="background: #977d66;">
-            <svg viewBox="0 0 24 24" fill="#f5e7cf"><circle cx="12" cy="9.5" r="3.8"/><path d="M6.5 19.5c0-3 2.5-5.2 5.5-5.2s5.5 2.2 5.5 5.2"/></svg>
-          </div>
-        </div>
-        <div class="stamp stamp-3">
-          <div class="stamp-inner" style="background: #776d47;">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#f5e7cf" stroke-width="1.6" stroke-linecap="round"><path d="M12 19V5M12 8c-2 0-3.5-1.5-3.5-1.5M12 12c-2.2 0-3.8-1.6-3.8-1.6M12 16c-2 0-3.4-1.4-3.4-1.4M12 8c2 0 3.5-1.5 3.5-1.5M12 12c2.2 0 3.8-1.6 3.8-1.6M12 16c2 0 3.4-1.4 3.4-1.4"/></svg>
-          </div>
-        </div>
-        <svg class="postmark-svg" viewBox="0 0 120 70" fill="none">
-          <circle cx="52" cy="34" r="16" stroke="rgba(60,42,35,0.42)" stroke-width="1.2" />
-          <path d="M22 24 Q35 19 48 24 T74 24 M20 30 Q33 25 46 30 T72 30 M22 36 Q35 31 48 36 T74 36" stroke="rgba(60,42,35,0.38)" stroke-width="1" />
-        </svg>
-      </div>
-
-      <!-- Gold Sparkles & Bokeh -->
-      <div class="splash-sparkles" aria-hidden="true">
-        <span class="sp-star" style="top: 13.5%; left: 78%; font-size: 14px;">✦</span>
-        <span class="sp-star" style="top: 43%; left: 26%; font-size: 14px;">✦</span>
-        <span class="sp-star" style="top: 46%; left: 71%; font-size: 20px;">✦</span>
-        <span class="sp-star" style="top: 60%; left: 78%; font-size: 18px;">✦</span>
-        <span class="sp-bokeh" style="top: 34%; left: 39%; width: 12px; height: 12px;"></span>
-        <span class="sp-bokeh" style="top: 34%; left: 53%; width: 10px; height: 10px;"></span>
-        <span class="sp-bokeh" style="top: 48%; left: 13%; width: 12px; height: 12px;"></span>
-        <span class="sp-bokeh" style="top: 76%; left: 88%; width: 14px; height: 14px;"></span>
-        <span class="sp-bokeh" style="top: 90%; left: 22%; width: 12px; height: 12px;"></span>
-      </div>
-
-      <button type="button" id="skip-splash-btn" class="splash-skip-btn">Bỏ qua</button>
-
-      <div class="splash-top-text">
-        <p class="splash-welcome">WELCOME</p>
-        <p class="splash-to">TO</p>
-        <p class="splash-wedding">Wedding</p>
-      </div>
-
-      <button type="button" id="wax-seal-btn" class="wax-seal-btn" aria-label="Mở thiệp">
-        <svg viewBox="0 0 88 88" class="wax-seal-svg" aria-hidden="true">
-          <defs>
-            <radialGradient id="waxGrad" cx="34%" cy="28%" r="72%">
-              <stop offset="0%" stop-color="#da9263" />
-              <stop offset="52%" stop-color="#b76d3f" />
-              <stop offset="100%" stop-color="#844520" />
-            </radialGradient>
-          </defs>
-          <path d="M44 4 C48 4, 51 7, 55 6 C59 5, 63 9, 67 10 C71 11, 72 16, 76 19 C80 22, 79 27, 82 31 C85 35, 82 40, 83 45 C84 50, 80 54, 79 58 C78 62, 73 65, 71 69 C69 73, 63 74, 59 77 C55 80, 49 79, 44 81 C39 83, 34 80, 30 79 C26 78, 21 74, 17 72 C13 70, 11 64, 8 60 C5 56, 7 50, 5 45 C3 40, 6 35, 6 31 C6 27, 10 22, 12 18 C14 14, 19 12, 23 9 C27 6, 32 7, 36 5 C40 3, 42 4, 44 4 Z" fill="url(#waxGrad)" stroke="#6d3515" stroke-width="1" />
-          <circle cx="44" cy="44" r="27" fill="none" stroke="#854823" stroke-width="2.2" />
-          <circle cx="44" cy="44" r="25" fill="none" stroke="#e9b289" stroke-width="0.9" opacity="0.55" />
-          <path d="M44 26 V61 M44 33 C40 32, 37 29, 36 27 C39 28, 42 30, 44 33 Z M44 39 C39 38, 36 35, 35 32 C38 33, 42 36, 44 39 Z M44 45 C39 44, 36 41, 35 38 C38 39, 42 42, 44 45 Z M44 51 C40 50, 37 47, 36 44 C39 45, 42 48, 44 51 Z M44 33 C48 32, 51 29, 52 27 C49 28, 46 30, 44 33 Z M44 39 C49 38, 52 35, 53 32 C50 33, 46 36, 44 39 Z M44 45 C49 44, 52 41, 53 38 C50 39, 46 42, 44 45 Z M44 51 C48 50, 51 47, 52 44 C49 45, 46 48, 44 51 Z" stroke="#532710" stroke-width="1.3" fill="#532710" stroke-linejoin="round" />
-        </svg>
+    <div class="in-stage">
+      <button type="button" id="wax-seal-btn" class="in-env" aria-label="Mở phong bì">
+        <img class="in-back" src="./assets/decor/intro-env-back.webp" alt="" />
+        <img class="in-flap" src="./assets/decor/intro-env-flap.webp" alt="" />
+        <span class="in-photo in-p1"><img src="./assets/photos/intro-1.webp" alt="" /></span>
+        <span class="in-photo in-p2"><img src="./assets/photos/intro-2.webp" alt="" /></span>
+        <img class="in-front" src="./assets/decor/intro-env-front.webp" alt="" />
+        <img class="in-seal l" src="./assets/decor/intro-seal.webp" alt="" /><img class="in-seal r" src="./assets/decor/intro-seal.webp" alt="" /><img class="in-seal whole" src="./assets/decor/intro-seal.webp" alt="" />
       </button>
-
-      <div class="splash-bottom-text">
-        <p class="splash-couple">Minh Quân &amp; Thu Hà</p>
-        <p class="splash-invite">TRÂN TRỌNG KÍNH MỜI</p>
-        <p class="splash-date">18 . 01 . 2027</p>
-      </div>
+      <img class="in-fl in-fl2" src="./assets/decor/intro-corner.webp" alt="" />
+      <div class="in-tag"><img src="./assets/decor/intro-tag.webp" alt="Quỳnh Anh &amp; Anh Tuấn" /></div>
+      <img class="in-fl in-fl1" src="./assets/decor/intro-lily.webp" alt="" />
+      <p class="in-hint">Chạm vào phong bì để mở</p>
+      <div class="in-text"><p>WE WILL BECOME<br />HUSBAND AND WIFE IN</p><div class="in-cd" role="timer" aria-label="Đếm ngược tới 10:30 ngày 17.01.2027"><div><b data-cd="d">00</b><span>Ngày</span></div><div><b data-cd="h">00</b><span>Giờ</span></div><div><b data-cd="m">00</b><span>Phút</span></div><div><b data-cd="s">00</b><span>Giây</span></div></div></div>
     </div>
   </div>
 
@@ -145,45 +93,50 @@
         </div>
       </div>
 
-      <div class="piece" style="left: 14.4px; top: 213.6px; width: 147.4px; height: 16px; z-index: 2;">
+      <div class="piece" style="left: 14.4px; top: 225px; width: 147.4px; height: 18px; z-index: 2;">
         <div class="html-motion full-box" data-wait="1" data-kind="FadeInUp" style="--hc-dur: 1.6s; --hc-delay: 0s;">
-          <div class="txt-box center" style="font-family: Taviraj, serif; font-size: 9.3px; font-weight: 700; line-height: 1.25; color: #8c827a;">SAVE THE DATE</div>
+          <div class="txt-box center" style="font-family: Taviraj, serif; font-size: 12px; font-weight: 700; line-height: 1.25; color: #6b5a56;">SAVE THE DATE</div>
         </div>
       </div>
 
-      <div class="piece" style="left: 16.3px; top: 239.6px; width: 146.7px; height: 31px; z-index: 3;">
+      <div class="piece" style="left: 14.4px; top: 252px; width: 147.4px; height: 38px; z-index: 3;">
         <div class="html-motion full-box" data-wait="1" data-kind="FadeInUp" style="--hc-dur: 1.6s; --hc-delay: 0s;">
-          <div class="txt-box center" style="font-family: Taviraj, serif; font-size: 24.1px; font-weight: 700; line-height: 1.25; color: #625f5c;">Quân</div>
+          <div class="txt-box center" style="font-family: 'Alex Brush', 'Great Vibes', cursive; font-size: 28.5px; font-weight: 400; line-height: 1.3; color: #8a3b4d; -webkit-text-stroke: 0.5px #8a3b4d; white-space: nowrap;">Quỳnh Anh</div>
         </div>
       </div>
 
-      <div class="piece" style="left: 82.6px; top: 276.7px; width: 7.4px; height: 7.4px; z-index: 4;">
+      <div class="piece" style="left: 14.4px; top: 292.5px; width: 147.4px; height: 18px; z-index: 4;">
         <div class="html-motion full-box" data-wait="1" data-kind="FadeIn" style="--hc-dur: 1.3s; --hc-delay: 0.3s;">
-          <div class="full-box" style="background: #a86e6e; border-radius: 3.7px;"></div>
+          <div class="txt-box center" style="font-family: 'Alex Brush', cursive; font-size: 18px; font-weight: 400; line-height: 1; color: #b0705f; -webkit-text-stroke: 0.3px #b0705f;">&amp;</div>
         </div>
       </div>
 
-      <div class="piece" style="left: 16.3px; top: 291.6px; width: 146.7px; height: 31px; z-index: 5;">
+      <div class="piece" style="left: 14.4px; top: 312px; width: 147.4px; height: 38px; z-index: 5;">
         <div class="html-motion full-box" data-wait="1" data-kind="FadeInUp" style="--hc-dur: 1.6s; --hc-delay: 0s;">
-          <div class="txt-box center" style="font-family: Taviraj, serif; font-size: 24.1px; font-weight: 700; line-height: 1.25; color: #625f5c;">Hà</div>
+          <div class="txt-box center" style="font-family: 'Alex Brush', 'Great Vibes', cursive; font-size: 28.5px; font-weight: 400; line-height: 1.3; color: #8a3b4d; -webkit-text-stroke: 0.5px #8a3b4d; white-space: nowrap;">Anh Tuấn</div>
         </div>
       </div>
 
-      <div class="piece" style="left: 21.1px; top: 352.7px; width: 134px; height: 137px; z-index: 6;">
+      <div class="piece" style="left: 21.1px; top: 354.2px; width: 134px; height: 134px; z-index: 6;">
         <div class="html-motion full-box" data-wait="1" data-kind="ZoomIn" style="--hc-dur: 1.6s; --hc-delay: 0s;">
-          <img src="./assets/photos/s1-card-photo.webp" alt="Minh Quân & Thu Hà" class="full-cover" style="border-radius: 50%;" />
+          <img src="./assets/photos/s1-card-photo.webp" alt="Quỳnh Anh & Anh Tuấn" class="full-cover" style="border-radius: 50%;" />
         </div>
       </div>
 
       <div class="piece" style="left: 170.5px; top: 139.3px; width: 204.3px; height: 467.1px; z-index: 7;">
         <div class="html-motion full-box" data-wait="1" data-kind="ZoomIn" style="--hc-dur: 1.6s; --hc-delay: 0s;">
-          <img src="./assets/photos/s1-tall-couple.webp" alt="Ảnh cưới Minh Quân & Thu Hà" class="full-cover" style="border-radius: 0px 102px;" />
+          <img src="./assets/photos/s1-tall-couple.webp" alt="Ảnh cưới Quỳnh Anh & Anh Tuấn" class="full-cover" style="border-radius: 0px 102px;" />
         </div>
       </div>
 
-      <div class="piece" style="left: 100.3px; top: 650.9px; width: 189.4px; height: 19px; z-index: 8;">
+      <div class="piece" style="left: 25px; top: 607px; width: 340px; height: 78px; z-index: 8;">
         <div class="html-motion full-box" data-wait="1" data-kind="FadeInUp" style="--hc-dur: 1.6s; --hc-delay: 0s;">
-          <div class="txt-box center" style="font-family: Taviraj, serif; font-size: 14.9px; font-weight: 700; line-height: 1.25; color: #625f5c;">18 . 01 . 2027</div>
+          <svg viewBox="0 0 340 78" width="100%" height="100%" role="img" aria-label="Chủ nhật, ngày 17 tháng 01 năm 2027" style="display: block; font-family: Taviraj, serif;" text-anchor="middle">
+            <g stroke="#8a4250" stroke-width="1" stroke-opacity="0.75"><path d="M18 16H122M18 44H122M218 16H322M218 44H322"/></g>
+            <text class="day-pulse" x="170" y="50" font-family="Fraunces, Taviraj, serif" font-size="58" font-weight="500" fill="#8a3b4d">17</text>
+            <g font-size="14.5" font-weight="700" fill="#453836" letter-spacing="1.2"><text x="70" y="35">CHỦ NHẬT</text><text x="270" y="35">THÁNG 01</text></g>
+            <text x="174" y="70" font-size="15" font-weight="700" fill="#453836" letter-spacing="8">2027</text>
+          </svg>
         </div>
       </div>
 
@@ -234,11 +187,14 @@
         </div>
       </div>
 
-      <div class="piece" style="left: 196.2px; top: 1101.3px; width: 126.3px; height: 91px; z-index: 16;">
+      <div class="piece" style="left: 196.2px; top: 1082px; width: 126.3px; height: 130px; z-index: 16;">
         <div class="html-motion full-box" data-wait="1" data-kind="FadeInUp" style="--hc-dur: 1.6s; --hc-delay: 0.15s;">
-          <div class="txt-box center" style="font-family: Taviraj, serif; font-size: 22.3px; font-weight: 700; line-height: 1.35; color: #625f5c; white-space: pre-wrap;">18
-JAN
-27</div>
+          <svg viewBox="0 0 126 130" width="100%" height="100%" role="img" aria-label="Ngày 17 tháng 01 năm 2027" style="display: block; font-family: Taviraj, serif;" text-anchor="middle" font-weight="700" fill="#453836">
+            <text x="63" y="58" font-family="Fraunces, Taviraj, serif" font-size="60" font-weight="500" fill="#8a3b4d">17</text>
+            <text x="63" y="87" font-size="18.5" letter-spacing="0.6">THÁNG 01</text>
+            <path d="M39 97H87" stroke="#b98274" stroke-width="1"/>
+            <text x="65" y="118" font-size="18.5" letter-spacing="4">2027</text>
+          </svg>
         </div>
       </div>
 
@@ -248,17 +204,17 @@ JAN
           <div class="full-box" style="background: #ffffff; border-radius: 3.7px; border: 1px solid #e5dcd8; box-shadow: 0 8px 20px rgba(98,95,92,0.18);"></div>
         </div>
       </div>
-      <div class="piece" style="left: 29.4px; top: 1026.8px; width: 56px; height: 67px; transform: rotate(-27.86deg); transform-origin: left top; z-index: 94;">
+      <div class="piece" style="left: 24.0px; top: 1029.0px; width: 68px; height: 76px; transform: rotate(-26.95deg); transform-origin: left top; z-index: 94;">
         <div class="html-motion full-box" data-wait="1" data-kind="FadeInLeft" style="--hc-dur: 1.4s; --hc-delay: 0.25s;">
           <img src="./assets/photos/s3-film-1.webp" alt="Khoảnh khắc 1" class="full-cover" style="border-radius: 2px;" />
         </div>
       </div>
-      <div class="piece" style="left: 61.3px; top: 1097.2px; width: 60px; height: 76.2px; transform: rotate(-27.37deg); transform-origin: left top; z-index: 96;">
+      <div class="piece" style="left: 62.4px; top: 1104.5px; width: 68px; height: 76px; transform: rotate(-26.95deg); transform-origin: left top; z-index: 96;">
         <div class="html-motion full-box" data-wait="1" data-kind="FadeInLeft" style="--hc-dur: 1.4s; --hc-delay: 0.3s;">
           <img src="./assets/photos/s3-film-2.webp" alt="Khoảnh khắc 2" class="full-cover" style="border-radius: 2px;" />
         </div>
       </div>
-      <div class="piece" style="left: 100.4px; top: 1170.7px; width: 63px; height: 82px; transform: rotate(-27.21deg); transform-origin: left top; z-index: 95;">
+      <div class="piece" style="left: 100.8px; top: 1180.0px; width: 68px; height: 76px; transform: rotate(-26.95deg); transform-origin: left top; z-index: 95;">
         <div class="html-motion full-box" data-wait="1" data-kind="FadeInLeft" style="--hc-dur: 1.4s; --hc-delay: 0.35s;">
           <img src="./assets/photos/s3-film-3.webp" alt="Khoảnh khắc 3" class="full-cover" style="border-radius: 2px;" />
         </div>
@@ -269,11 +225,11 @@ JAN
         <img src="./assets/decor/s1-bg.webp" alt="" class="full-cover" />
       </div>
 
-      <div class="piece" style="left: 9.6px; top: 1478.2px; width: 159.7px; height: 49px; z-index: 18;">
+      <div class="piece" style="left: 6px; top: 1480px; width: 173px; height: 66px; z-index: 18;">
         <div class="html-motion full-box" data-wait="1" data-kind="FadeInUp" style="--hc-dur: 1.6s; --hc-delay: 0s;">
-          <div class="txt-box right" style="font-family: Taviraj, serif; font-size: 11.1px; font-weight: 400; line-height: 1.45; color: #625f5c; white-space: pre-wrap;">NHÀ TRAI
-Ông: Nguyễn Văn An
-Bà: Lê Thị Hoa</div>
+          <div class="txt-box right" style="font-family: Taviraj, serif; font-size: 14px; font-weight: 500; line-height: 1.5; color: #453836; white-space: pre-wrap;"><div><b style="color: #8a4250;">NHÀ GÁI</b>
+Ông: Hà Quang Chiến
+Bà: Lê Thị Thúy Nga</div></div>
         </div>
       </div>
 
@@ -283,11 +239,11 @@ Bà: Lê Thị Hoa</div>
         <div class="full-box" style="background: #c5a59e;"></div>
       </div>
 
-      <div class="piece" style="left: 211.7px; top: 1478.2px; width: 178.3px; height: 49px; z-index: 21;">
+      <div class="piece" style="left: 210px; top: 1480px; width: 176px; height: 66px; z-index: 21;">
         <div class="html-motion full-box" data-wait="1" data-kind="FadeInUp" style="--hc-dur: 1.6s; --hc-delay: 0s;">
-          <div class="txt-box left" style="font-family: Taviraj, serif; font-size: 11.1px; font-weight: 400; line-height: 1.45; color: #625f5c; white-space: pre-wrap;">NHÀ GÁI
-Ông: Trần Văn Long
-Bà: Phạm Thị Lan</div>
+          <div class="txt-box left" style="font-family: Taviraj, serif; font-size: 14px; font-weight: 500; line-height: 1.5; color: #453836; white-space: pre-wrap;"><div><b style="color: #8a4250;">NHÀ TRAI</b>
+Ông: Đặng Thái Dũng
+Bà: Nguyễn Thị Quý</div></div>
         </div>
       </div>
 
@@ -303,79 +259,81 @@ Bà: Phạm Thị Lan</div>
         </div>
       </div>
 
-      <div class="piece" style="left: 41.8px; top: 1653.4px; width: 299.9px; height: 17px; z-index: 24;">
+      <div class="piece" style="left: 41.8px; top: 1680px; width: 299.9px; height: 22px; z-index: 24;">
         <div class="html-motion full-box" data-wait="1" data-kind="FadeInUp" style="--hc-dur: 1.6s; --hc-delay: 0s;">
-          <div class="txt-box center" style="font-family: Taviraj, serif; font-size: 10.2px; font-weight: 700; line-height: 1.25; color: #8c827a;">TRÂN TRỌNG KÍNH MỜI</div>
+          <div class="txt-box center" style="font-family: Taviraj, serif; font-size: 15px; font-weight: 700; line-height: 1.25; color: #8a4250;">TRÂN TRỌNG KÍNH MỜI</div>
         </div>
       </div>
 
-      <div class="piece" style="left: 41.8px; top: 1735.1px; width: 299.9px; height: 34px; z-index: 25;">
-        <div class="html-motion full-box" data-wait="1" data-kind="FadeInUp" style="--hc-dur: 1.6s; --hc-delay: 0s;">
-          <div class="txt-box center" style="font-family: Taviraj, serif; font-size: 10.2px; font-weight: 400; line-height: 1.45; color: #8c827a; white-space: pre-wrap;">ĐẾN DỰ BUỔI TIỆC CHUNG VUI CÙNG
-GIA ĐÌNH CHÚNG TÔI</div>
+      <!-- Tên khách: lấy từ link ?khach=..., không có thì hiện "Quý khách" -->
+      <div class="piece" style="left: 71.8px; top: 1704px; width: 240px; height: 32px; z-index: 25;">
+        <div class="html-motion full-box" data-wait="1" data-kind="FadeInUp" style="--hc-dur: 1.6s;">
+          <div class="guest-line"><span id="guest-name">Quý khách</span></div>
         </div>
       </div>
 
-      <div class="piece" style="left: 41.8px; top: 1790.3px; width: 299.9px; height: 47px; z-index: 26;">
+      <div class="piece" style="left: 41.8px; top: 1746px; width: 299.9px; height: 42px; z-index: 25;">
         <div class="html-motion full-box" data-wait="1" data-kind="FadeInUp" style="--hc-dur: 1.6s; --hc-delay: 0s;">
-          <div class="txt-box center" style="font-family: 'Great Vibes', cursive; font-size: 37.1px; font-weight: 400; line-height: 1.25; color: #a86e6e;">Minh Quân</div>
+          <div class="txt-box center" style="font-family: Taviraj, serif; font-size: 13px; font-weight: 500; line-height: 1.5; color: #453836; white-space: pre-wrap;">ĐẾN DỰ BUỔI TIỆC CHUNG VUI
+CÙNG GIA ĐÌNH CHÚNG TÔI</div>
         </div>
       </div>
 
-      <div class="piece" style="left: 41.8px; top: 1823.7px; width: 299.9px; height: 25px; z-index: 27;">
+      <div class="piece" style="left: 41.8px; top: 1801px; width: 299.9px; height: 58px; z-index: 26;">
         <div class="html-motion full-box" data-wait="1" data-kind="FadeInUp" style="--hc-dur: 1.6s; --hc-delay: 0s;">
-          <div class="txt-box center" style="font-family: Taviraj, serif; font-size: 16.7px; font-weight: 400; line-height: 1.25; color: #8c827a;">&amp;</div>
+          <div class="txt-box center" style="font-family: 'Alex Brush', 'Great Vibes', cursive; font-size: 53px; font-weight: 400; line-height: 1.1; color: #8a3b4d; -webkit-text-stroke: 0.7px #8a3b4d; white-space: nowrap;">Quỳnh Anh</div>
         </div>
       </div>
 
-      <div class="piece" style="left: 41.8px; top: 1840.4px; width: 299.9px; height: 47px; z-index: 28;">
+      <div class="piece" style="left: 41.8px; top: 1859px; width: 299.9px; height: 27px; z-index: 27;">
         <div class="html-motion full-box" data-wait="1" data-kind="FadeInUp" style="--hc-dur: 1.6s; --hc-delay: 0s;">
-          <div class="txt-box center" style="font-family: 'Great Vibes', cursive; font-size: 37.1px; font-weight: 400; line-height: 1.25; color: #a86e6e;">Thu Hà</div>
+          <div class="txt-box center" style="font-family: 'Alex Brush', cursive; font-size: 27px; font-weight: 400; line-height: 1; color: #b0705f; -webkit-text-stroke: 0.4px #b0705f;">&amp;</div>
         </div>
       </div>
 
-      <div class="piece" style="left: 98.9px; top: 1899.3px; width: 185.7px; height: 60.8px; z-index: 29;">
+      <div class="piece" style="left: 41.8px; top: 1882px; width: 299.9px; height: 58px; z-index: 28;">
         <div class="html-motion full-box" data-wait="1" data-kind="FadeInUp" style="--hc-dur: 1.6s; --hc-delay: 0s;">
-          <img src="./assets/decor/s2-house-illu.webp" alt="" class="full-contain" />
+          <div class="txt-box center" style="font-family: 'Alex Brush', 'Great Vibes', cursive; font-size: 53px; font-weight: 400; line-height: 1.1; color: #8a3b4d; -webkit-text-stroke: 0.7px #8a3b4d; white-space: nowrap;">Anh Tuấn</div>
+        </div>
+      </div>
+
+      <div class="piece" style="left: 41.8px; top: 1955px; width: 299.9px; height: 60px; z-index: 29;">
+        <div class="html-motion full-box" data-wait="1" data-kind="FadeInUp" style="--hc-dur: 1.6s; --hc-delay: 0s;">
+          <div class="txt-box center" style="font-family: Taviraj, serif; font-size: 14px; font-weight: 700; line-height: 1.42; color: #453836;"><div>TẠI NHÀ KHÁCH<br />BTL VÙNG 1 HẢI QUÂN<br /><span style="font-size: 12px; font-weight: 500; color: #6b5a56;">Thủy Nguyên - TP Hải Phòng</span></div></div>
         </div>
       </div>
 
       <!-- Date & Time 3-column grid -->
-      <div class="piece" style="left: 62px; top: 1980px; width: 262px; height: 1px; z-index: 30; background: rgba(197,165,158,0.55);"></div>
-      <div class="piece" style="left: 64.7px; top: 1986.2px; width: 77.1px; height: 18px; z-index: 31;">
+      <div class="piece" style="left: 46px; top: 2035px; width: 276px; height: 1px; z-index: 30; background: rgba(197,165,158,0.55);"></div>
+      <div class="piece" style="left: 46px; top: 2041px; width: 92px; height: 18px; z-index: 31;">
         <div class="html-motion full-box" data-wait="1" data-kind="FadeInUp" style="--hc-dur: 1.6s;">
-          <div class="txt-box center" style="font-family: Taviraj, serif; font-size: 11.1px; font-weight: 700; line-height: 1.25; color: #625f5c;">THỨ HAI</div>
+          <div class="txt-box center" style="font-family: Taviraj, serif; font-size: 12.5px; font-weight: 700; line-height: 1.25; color: #453836;">CHỦ NHẬT</div>
         </div>
       </div>
-      <div class="piece" style="left: 145px; top: 1983px; width: 1px; height: 22px; z-index: 32; background: rgba(197,165,158,0.55);"></div>
-      <div class="piece" style="left: 148.3px; top: 1986.2px; width: 94.7px; height: 17px; z-index: 33;">
+      <div class="piece" style="left: 140px; top: 2038px; width: 1px; height: 22px; z-index: 32; background: rgba(197,165,158,0.55);"></div>
+      <div class="piece" style="left: 140px; top: 2039.5px; width: 106px; height: 19px; z-index: 33;">
         <div class="html-motion full-box" data-wait="1" data-kind="FadeInUp" style="--hc-dur: 1.6s;">
-          <div class="txt-box center" style="font-family: Taviraj, serif; font-size: 13px; font-weight: 700; line-height: 1.25; color: #a86e6e;">18 . 01 . 2027</div>
+          <div class="txt-box center" style="font-family: Taviraj, serif; font-size: 14.5px; font-weight: 700; line-height: 1.25; color: #8a4250; white-space: nowrap;">17 . 01 . 2027</div>
         </div>
       </div>
-      <div class="piece" style="left: 243px; top: 1983px; width: 1px; height: 22px; z-index: 34; background: rgba(197,165,158,0.55);"></div>
-      <div class="piece" style="left: 243.9px; top: 1986.2px; width: 77.1px; height: 18px; z-index: 35;">
+      <div class="piece" style="left: 246px; top: 2038px; width: 1px; height: 22px; z-index: 34; background: rgba(197,165,158,0.55);"></div>
+      <div class="piece" style="left: 246px; top: 2040px; width: 78px; height: 19px; z-index: 35;">
         <div class="html-motion full-box" data-wait="1" data-kind="FadeInUp" style="--hc-dur: 1.6s;">
-          <div class="txt-box center" style="font-family: Taviraj, serif; font-size: 11.1px; font-weight: 700; line-height: 1.25; color: #625f5c;">09:00</div>
+          <div class="txt-box center" style="font-family: Taviraj, serif; font-size: 14px; font-weight: 700; line-height: 1.25; color: #453836;">10:30</div>
         </div>
       </div>
-      <div class="piece" style="left: 62px; top: 2008px; width: 262px; height: 1px; z-index: 36; background: rgba(197,165,158,0.55);"></div>
+      <div class="piece" style="left: 46px; top: 2063px; width: 276px; height: 1px; z-index: 36; background: rgba(197,165,158,0.55);"></div>
 
-      <div class="piece" style="left: 62.5px; top: 2015.1px; width: 252.6px; height: 12px; z-index: 37;">
+      <div class="piece" style="left: 41.8px; top: 2069px; width: 299.9px; height: 18px; z-index: 37;">
         <div class="html-motion full-box" data-wait="1" data-kind="FadeInUp" style="--hc-dur: 1.6s;">
-          <div class="txt-box center" style="font-family: Taviraj, serif; font-size: 9.3px; font-weight: 400; font-style: italic; line-height: 1.25; color: #8c827a;">( Tức ngày 11 tháng 12 năm Bính Ngọ)</div>
-        </div>
-      </div>
-
-      <div class="piece" style="left: 41.8px; top: 2048.1px; width: 299.9px; height: 21px; z-index: 38;">
-        <div class="html-motion full-box" data-wait="1" data-kind="FadeInUp" style="--hc-dur: 1.6s;">
-          <div class="txt-box center" style="font-family: Taviraj, serif; font-size: 13px; font-weight: 700; line-height: 1.25; color: #625f5c;">TẠI TƯ GIA NHÀ TRAI</div>
+          <div class="txt-box center" style="font-family: Taviraj, serif; font-size: 12.5px; font-weight: 400; font-style: italic; line-height: 1.25; color: #6b5a56;">( Tức ngày 10 tháng 12 năm Bính Ngọ)</div>
         </div>
       </div>
 
-      <div class="piece" style="left: 43.6px; top: 2074.1px; width: 299.9px; height: 13px; z-index: 39;">
-        <div class="html-motion full-box" data-wait="1" data-kind="FadeInUp" style="--hc-dur: 1.6s;">
-          <div class="txt-box center" style="font-family: Taviraj, serif; font-size: 10.2px; font-weight: 400; line-height: 1.25; color: #8c827a;">Gia Bình, Bắc Ninh</div>
+      <div class="piece" style="left: 121.8px; top: 2097px; width: 140px; height: 34px; z-index: 38;">
+        <div class="html-motion full-box" data-wait="1" data-kind="FadeInUp" style="--hc-dur: 1.6s; --hc-delay: 0s;">
+          <!-- Toạ độ Nhà khách BTL Vùng 1 Hải quân trên Google Maps -->
+          <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=20.888514,106.6679013" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.500a2.500 2.500 0 0 1 0 5z"/></svg>Chỉ đường</a>
         </div>
       </div>
 
@@ -386,19 +344,19 @@ GIA ĐÌNH CHÚNG TÔI</div>
 
       <div class="piece" style="left: 0px; top: 2327.9px; width: 390px; height: 584px; z-index: 42;">
         <div class="html-motion full-box" data-wait="1" data-kind="ZoomIn" style="--hc-dur: 1.6s;">
-          <img src="./assets/photos/s11-banner.webp" alt="Minh Quân & Thu Hà" class="full-cover" />
+          <img src="./assets/photos/s11-banner.webp" alt="Quỳnh Anh & Anh Tuấn" class="full-cover" />
         </div>
       </div>
 
       <div class="piece" style="left: 18.6px; top: 2973.3px; width: 352.9px; height: 56px; z-index: 43;">
         <div class="html-motion full-box" data-wait="1" data-kind="FadeInUp" style="--hc-dur: 1.6s;">
-          <div class="txt-box center" style="font-family: 'Great Vibes', cursive; font-size: 40.9px; font-weight: 400; line-height: 1.25; color: #a86e6e;">Timeline</div>
+          <div class="txt-box center" style="font-family: 'Great Vibes', cursive; font-size: 40.9px; font-weight: 400; line-height: 1.25; color: #985662;">Timeline</div>
         </div>
       </div>
 
-      <div class="piece" style="left: 18.6px; top: 3024.4px; width: 352.9px; height: 18px; z-index: 44;">
+      <div class="piece" style="left: 18.6px; top: 3026px; width: 352.9px; height: 20px; z-index: 44;">
         <div class="html-motion full-box" data-wait="1" data-kind="FadeInUp" style="--hc-dur: 1.6s;">
-          <div class="txt-box center" style="font-family: Taviraj, serif; font-size: 11.1px; font-weight: 700; line-height: 1.25; color: #8c827a;">CHƯƠNG TRÌNH TIỆC CƯỚI</div>
+          <div class="txt-box center" style="font-family: Taviraj, serif; font-size: 13.5px; font-weight: 700; line-height: 1.25; color: #453836;">CHƯƠNG TRÌNH TIỆC CƯỚI</div>
         </div>
       </div>
 
@@ -410,7 +368,7 @@ GIA ĐÌNH CHÚNG TÔI</div>
 
       <div class="piece" style="left: 41.8px; top: 3094px; width: 183.9px; height: 38px; z-index: 46;">
         <div class="html-motion full-box" data-wait="1" data-kind="FadeInUp" style="--hc-dur: 1.6s;">
-          <div class="txt-box left" style="font-family: Taviraj, serif; font-size: 13px; font-weight: 700; line-height: 1.45; color: #625f5c; white-space: pre-wrap;">08:30
+          <div class="txt-box left" style="font-family: Taviraj, serif; font-size: 14.5px; font-weight: 700; line-height: 1.45; color: #453836; white-space: pre-wrap;">10:00
 ĐÓN TIẾP KHÁCH MỜI</div>
         </div>
       </div>
@@ -427,14 +385,14 @@ GIA ĐÌNH CHÚNG TÔI</div>
       </div>
       <div class="piece" style="left: 148.6px; top: 3205.4px; width: 185.7px; height: 38px; z-index: 49;">
         <div class="html-motion full-box" data-wait="1" data-kind="FadeInUp" style="--hc-dur: 1.6s;">
-          <div class="txt-box left" style="font-family: Taviraj, serif; font-size: 13px; font-weight: 700; line-height: 1.45; color: #625f5c; white-space: pre-wrap;">09:00
-BẮT ĐẦU LỄ THÀNH HÔN</div>
+          <div class="txt-box left" style="font-family: Taviraj, serif; font-size: 14.5px; font-weight: 700; line-height: 1.45; color: #453836; white-space: pre-wrap;">10:30
+BẮT ĐẦU HÔN LỄ</div>
         </div>
       </div>
 
       <div class="piece" style="left: 41.8px; top: 3317.8px; width: 183.9px; height: 38px; z-index: 50;">
         <div class="html-motion full-box" data-wait="1" data-kind="FadeInUp" style="--hc-dur: 1.6s;">
-          <div class="txt-box left" style="font-family: Taviraj, serif; font-size: 13px; font-weight: 700; line-height: 1.45; color: #625f5c; white-space: pre-wrap;">10:00
+          <div class="txt-box left" style="font-family: Taviraj, serif; font-size: 14.5px; font-weight: 700; line-height: 1.45; color: #453836; white-space: pre-wrap;">11:00
 CHUNG VUI KHAI TIỆC</div>
         </div>
       </div>
@@ -451,19 +409,19 @@ CHUNG VUI KHAI TIỆC</div>
       </div>
       <div class="piece" style="left: 148.6px; top: 3429.2px; width: 185.7px; height: 38px; z-index: 53;">
         <div class="html-motion full-box" data-wait="1" data-kind="FadeInUp" style="--hc-dur: 1.6s;">
-          <div class="txt-box left" style="font-family: Taviraj, serif; font-size: 13px; font-weight: 700; line-height: 1.45; color: #625f5c; white-space: pre-wrap;">11:00
+          <div class="txt-box left" style="font-family: Taviraj, serif; font-size: 14.5px; font-weight: 700; line-height: 1.45; color: #453836; white-space: pre-wrap;">12:00
 TUNG HOA CƯỚI</div>
         </div>
       </div>
 
       <div class="piece" style="left: 18.6px; top: 3521.1px; width: 352.9px; height: 56px; z-index: 54;">
         <div class="html-motion full-box" data-wait="1" data-kind="FadeInUp" style="--hc-dur: 1.6s;">
-          <div class="txt-box center" style="font-family: 'Great Vibes', cursive; font-size: 40.9px; font-weight: 400; line-height: 1.25; color: #a86e6e;">Dresscode</div>
+          <div class="txt-box center" style="font-family: 'Great Vibes', cursive; font-size: 40.9px; font-weight: 400; line-height: 1.25; color: #985662;">Dresscode</div>
         </div>
       </div>
-      <div class="piece" style="left: 18.6px; top: 3571.3px; width: 352.9px; height: 17px; z-index: 55;">
+      <div class="piece" style="left: 18.6px; top: 3572px; width: 352.9px; height: 20px; z-index: 55;">
         <div class="html-motion full-box" data-wait="1" data-kind="FadeInUp" style="--hc-dur: 1.6s;">
-          <div class="txt-box center" style="font-family: Taviraj, serif; font-size: 10.2px; font-weight: 700; line-height: 1.25; color: #8c827a;">TRANG PHỤC LỊCH SỰ, PHÙ HỢP</div>
+          <div class="txt-box center" style="font-family: Taviraj, serif; font-size: 13px; font-weight: 700; line-height: 1.25; color: #453836;">TRANG PHỤC LỊCH SỰ, PHÙ HỢP</div>
         </div>
       </div>
 
@@ -495,33 +453,33 @@ TUNG HOA CƯỚI</div>
 
       <div class="piece" style="left: 29.2px; top: 3710.85px; width: 147px; height: 326px; z-index: 61;">
         <div class="html-motion full-box" data-wait="1" data-kind="FadeInUp" style="--hc-dur: 1.6s;">
-          <img src="./assets/photos/s7-bride-photo.webp" alt="Cô dâu Thu Hà" class="full-cover" style="border-radius: 73px 0 0 0;" />
+          <img src="./assets/photos/s7-bride-photo.webp" alt="Chú rể Anh Tuấn" class="full-cover" style="border-radius: 73px 0 0 0;" />
         </div>
       </div>
-      <div class="piece" style="left: 199.6px; top: 3720.6px; width: 176.4px; height: 21px; z-index: 62;">
+      <div class="piece" style="left: 199.6px; top: 3757px; width: 176.4px; height: 21px; z-index: 62;">
         <div class="html-motion full-box" data-wait="1" data-kind="FadeInUp" style="--hc-dur: 1.6s;">
-          <div class="txt-box left" style="font-family: Taviraj, serif; font-size: 16.7px; font-weight: 700; line-height: 1.25; color: #ffffff;">THU HÀ</div>
+          <div class="txt-box center" style="font-family: Taviraj, serif; font-size: 18px; font-weight: 700; line-height: 1.25; color: #6d2c3b;">QUỲNH ANH</div>
         </div>
       </div>
-      <div class="piece" style="left: 199.6px; top: 3752.2px; width: 176.4px; height: 42px; z-index: 63;">
+      <div class="piece" style="left: 199.6px; top: 3712px; width: 176.4px; height: 42px; z-index: 63;">
         <div class="html-motion full-box" data-wait="1" data-kind="FadeInUp" style="--hc-dur: 1.6s;">
-          <div class="txt-box center" style="font-family: 'Great Vibes', cursive; font-size: 29.7px; font-weight: 400; line-height: 1.25; color: #e8a5a5;">Cô dâu</div>
+          <div class="txt-box center" style="font-family: 'Great Vibes', cursive; font-size: 29.7px; font-weight: 400; line-height: 1.25; color: #8a4250;">Cô dâu</div>
         </div>
       </div>
 
       <div class="piece" style="left: 207.4px; top: 3802.55px; width: 159px; height: 303px; z-index: 64;">
         <div class="html-motion full-box" data-wait="1" data-kind="FadeInUp" style="--hc-dur: 1.6s;">
-          <img src="./assets/photos/s7-groom-photo.webp" alt="Chú rể Minh Quân" class="full-cover" style="border-radius: 0 79px 0 0;" />
+          <img src="./assets/photos/s7-groom-photo.webp" alt="Cô dâu Quỳnh Anh" class="full-cover" style="border-radius: 0 79px 0 0;" />
         </div>
       </div>
-      <div class="piece" style="left: 12.9px; top: 4038.9px; width: 176.4px; height: 21px; z-index: 65;">
+      <div class="piece" style="left: 14px; top: 4090px; width: 176.4px; height: 21px; z-index: 65;">
         <div class="html-motion full-box" data-wait="1" data-kind="FadeInUp" style="--hc-dur: 1.6s;">
-          <div class="txt-box center" style="font-family: Taviraj, serif; font-size: 16.7px; font-weight: 700; line-height: 1.25; color: #ffffff;">MINH QUÂN</div>
+          <div class="txt-box center" style="font-family: Taviraj, serif; font-size: 18px; font-weight: 700; line-height: 1.25; color: #ffffff; text-shadow: 0 1px 5px rgba(58, 22, 22, 0.75);">ANH TUẤN</div>
         </div>
       </div>
-      <div class="piece" style="left: 12.9px; top: 4070.5px; width: 176.4px; height: 42px; z-index: 66;">
+      <div class="piece" style="left: 14px; top: 4046px; width: 176.4px; height: 42px; z-index: 66;">
         <div class="html-motion full-box" data-wait="1" data-kind="FadeInUp" style="--hc-dur: 1.6s;">
-          <div class="txt-box center" style="font-family: 'Great Vibes', cursive; font-size: 29.7px; font-weight: 400; line-height: 1.25; color: #e8a5a5;">Chú rể</div>
+          <div class="txt-box center" style="font-family: 'Great Vibes', cursive; font-size: 29.7px; font-weight: 400; line-height: 1.25; color: #ffffff; text-shadow: 0 1px 5px rgba(58, 22, 22, 0.75);">Chú rể</div>
         </div>
       </div>
 
@@ -531,9 +489,9 @@ TUNG HOA CƯỚI</div>
         </div>
       </div>
 
-      <div class="piece" style="left: 33.2px; top: 4184.5px; width: 323.1px; height: 98px; z-index: 68;">
+      <div class="piece" style="left: 22px; top: 4166px; width: 346px; height: 162px; z-index: 68;">
         <div class="html-motion full-box" data-wait="1" data-kind="FadeInUp" style="--hc-dur: 1.6s;">
-          <div class="txt-box center" style="font-family: Taviraj, serif; font-size: 10.2px; font-weight: 400; font-style: italic; line-height: 1.6; color: #f5ece9; text-shadow: 0 1px 4px rgba(0,0,0,0.35);">“Từ hai hành trình riêng biệt, chúng mình đã gặp nhau, chọn ở lại và cùng viết nên một câu chuyện mang tên chúng ta. Không cần những điều quá lớn lao, chỉ mong từ hôm nay và mãi về sau, mỗi niềm vui đều có nhau để sẻ chia, mỗi chặng đường đều có một bàn tay để nắm lấy, và mỗi ngày bình thường đều trở thành một phần thật đẹp của hành trình chung đôi.”</div>
+          <div class="txt-box center" style="font-family: Taviraj, serif; font-size: 13px; font-weight: 400; font-style: italic; line-height: 1.55; color: #ffffff; text-shadow: 0 1px 4px rgba(0,0,0,0.35);">“Từ hai hành trình riêng biệt, chúng mình đã gặp nhau, chọn ở lại và cùng viết nên một câu chuyện mang tên chúng ta. Không cần những điều quá lớn lao, chỉ mong từ hôm nay và mãi về sau, mỗi niềm vui đều có nhau để sẻ chia, mỗi chặng đường đều có một bàn tay để nắm lấy, và mỗi ngày bình thường đều trở thành một phần thật đẹp của hành trình chung đôi.”</div>
         </div>
       </div>
 
@@ -545,7 +503,7 @@ TUNG HOA CƯỚI</div>
 
       <div class="piece" style="left: 18.6px; top: 4459px; width: 352.9px; height: 52px; z-index: 70;">
         <div class="html-motion full-box" data-wait="1" data-kind="FadeInUp" style="--hc-dur: 1.6s;">
-          <div class="txt-box left" style="font-family: Allura, 'Great Vibes', cursive; font-size: 40.9px; font-weight: 400; line-height: 1.25; color: #a86e6e;">Countdown</div>
+          <div class="txt-box left" style="font-family: Allura, 'Great Vibes', cursive; font-size: 40.9px; font-weight: 400; line-height: 1.25; color: #985662;">Countdown</div>
         </div>
       </div>
 
@@ -555,7 +513,7 @@ TUNG HOA CƯỚI</div>
           <svg width="100%" height="100%" viewBox="0 0 352.9 102.1" preserveAspectRatio="none" role="timer" aria-label="Còn lại" style="display: block; font-family: Fraunces, serif;">
             <rect x="0.5" y="0.5" width="351.9" height="101.1" rx="16" fill="#FFF8F3" stroke="#E8A0B0" stroke-width="1" />
             <rect x="4.375" y="4.375" width="344.15" height="93.35" rx="13" fill="transparent" stroke="#E8A0B0" stroke-width="0.75" />
-            <text x="176.45" y="17" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="700" fill="#B4233F">Còn lại</text>
+            <text x="176.45" y="17" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#B4233F">Còn lại</text>
             <line x1="87" y1="17" x2="143" y2="17" stroke="#E8A0B0" stroke-width="0.9" />
             <line x1="210" y1="17" x2="266" y2="17" stroke="#E8A0B0" stroke-width="0.9" />
             <text x="80" y="17" text-anchor="middle" dominant-baseline="central" font-size="9" fill="#E8A0B0">♥</text>
@@ -564,48 +522,46 @@ TUNG HOA CƯỚI</div>
             <rect x="18" y="30" width="72" height="46" rx="10" fill="#FFFFFF" stroke="#F4C3CD" stroke-width="1" />
             <path d="M18.5 53 H89.5 V66 A9.5 9.5 0 0 1 80 75.5 H28 A9.5 9.5 0 0 1 18.5 66 Z" fill="#FFF1F3" />
             <text id="cd-days" x="54" y="53" text-anchor="middle" dominant-baseline="central" font-size="28.27" font-weight="700" fill="#B4233F">00</text>
-            <text x="54" y="88" text-anchor="middle" dominant-baseline="central" font-size="9" font-weight="700" fill="#9A6B74" letter-spacing="0.8">NGÀY</text>
+            <text x="54" y="88" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="700" fill="#7a4a55" letter-spacing="0.8">NGÀY</text>
 
             <rect x="99" y="30" width="72" height="46" rx="10" fill="#FFFFFF" stroke="#F4C3CD" stroke-width="1" />
             <path d="M99.5 53 H170.5 V66 A9.5 9.5 0 0 1 161 75.5 H109 A9.5 9.5 0 0 1 99.5 66 Z" fill="#FFF1F3" />
             <text id="cd-hours" x="135" y="53" text-anchor="middle" dominant-baseline="central" font-size="28.27" font-weight="700" fill="#B4233F">00</text>
-            <text x="135" y="88" text-anchor="middle" dominant-baseline="central" font-size="9" font-weight="700" fill="#9A6B74" letter-spacing="0.8">GIỜ</text>
+            <text x="135" y="88" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="700" fill="#7a4a55" letter-spacing="0.8">GIỜ</text>
 
             <rect x="181" y="30" width="72" height="46" rx="10" fill="#FFFFFF" stroke="#F4C3CD" stroke-width="1" />
             <path d="M181.5 53 H252.5 V66 A9.5 9.5 0 0 1 243 75.5 H191 A9.5 9.5 0 0 1 181.5 66 Z" fill="#FFF1F3" />
             <text id="cd-mins" x="217" y="53" text-anchor="middle" dominant-baseline="central" font-size="28.27" font-weight="700" fill="#B4233F">00</text>
-            <text x="217" y="88" text-anchor="middle" dominant-baseline="central" font-size="9" font-weight="700" fill="#9A6B74" letter-spacing="0.8">PHÚT</text>
+            <text x="217" y="88" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="700" fill="#7a4a55" letter-spacing="0.8">PHÚT</text>
 
             <rect x="262" y="30" width="72" height="46" rx="10" fill="#FFFFFF" stroke="#F4C3CD" stroke-width="1" />
             <path d="M262.5 53 H333.5 V66 A9.5 9.5 0 0 1 324 75.5 H272 A9.5 9.5 0 0 1 262.5 66 Z" fill="#FFF1F3" />
             <text id="cd-secs" x="298" y="53" text-anchor="middle" dominant-baseline="central" font-size="28.27" font-weight="700" fill="#B4233F">00</text>
-            <text x="298" y="88" text-anchor="middle" dominant-baseline="central" font-size="9" font-weight="700" fill="#9A6B74" letter-spacing="0.8">GIÂY</text>
+            <text x="298" y="88" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="700" fill="#7a4a55" letter-spacing="0.8">GIÂY</text>
           </svg>
         </div>
       </div>
 
       <!-- ==================== SECTION 6 (s8: y 4695.75..5794.4) ==================== -->
-      <div class="piece" style="left: 0px; top: 4695.75px; width: 390px; height: 225px; z-index: 72;">
+      <div class="piece" style="left: 0px; top: 4660px; width: 390px; height: 325px; z-index: 72;">
         <div class="html-motion full-box" data-wait="1" data-kind="ZoomIn" style="--hc-dur: 1.6s;">
           <img src="./assets/photos/s8-panoramic.webp" alt="Ảnh cưới toàn cảnh" class="full-cover" />
         </div>
       </div>
 
-      <div class="piece" style="left: 140.2px; top: 4839.7px; width: 199.6px; height: 72px; z-index: 73;">
+      <div class="piece" style="left: 18.6px; top: 5002px; width: 352.9px; height: 58px; z-index: 74;">
         <div class="html-motion full-box" data-wait="1" data-kind="FadeInUp" style="--hc-dur: 1.6s;">
-          <div class="txt-box center" style="font-family: 'Great Vibes', cursive; font-size: 53.9px; font-weight: 400; line-height: 1.25; color: #ffffff; text-shadow: 0 2px 10px rgba(0,0,0,0.3);">The</div>
+          <div class="txt-box center" style="font-family: 'Great Vibes', cursive; font-size: 44px; font-weight: 400; line-height: 1.25; word-spacing: 9px; color: #985662;">The Album</div>
         </div>
       </div>
 
-      <div class="piece" style="left: 106.8px; top: 4904.7px; width: 247px; height: 72px; z-index: 74;">
+      <div class="piece" style="left: 18.6px; top: 5061px; width: 352.9px; height: 20px; z-index: 75;">
         <div class="html-motion full-box" data-wait="1" data-kind="FadeInUp" style="--hc-dur: 1.6s;">
-          <div class="txt-box center" style="font-family: 'Great Vibes', cursive; font-size: 53.9px; font-weight: 400; line-height: 1.25; color: #a86e6e;">Album</div>
+          <div class="txt-box center" style="font-family: Taviraj, serif; font-size: 13.5px; font-weight: 700; line-height: 1.25; color: #453836;">KHOẢNH KHẮC CỦA CHÚNG MÌNH</div>
         </div>
       </div>
-
-      <div class="piece" style="left: 194px; top: 5042px; width: 1px; height: 86px; z-index: 75; background: #c5a59e;"></div>
-      <div class="piece" style="left: 194px; top: 5128.2px; width: 12px; height: 12px; transform: rotate(45deg); transform-origin: left top; z-index: 76;">
-        <div class="full-box" style="background: #c5a59e;"></div>
+      <div class="piece" style="left: 85px; top: 5097px; width: 220px; height: 14px; z-index: 76;">
+        <svg viewBox="0 0 220 14" width="100%" height="100%" aria-hidden="true" style="display: block;"><defs><linearGradient id="al-l"><stop stop-color="#b98274" stop-opacity="0"/><stop offset="1" stop-color="#b98274"/></linearGradient></defs><rect x="0" y="6.5" width="92" height="1" fill="url(#al-l)"/><rect x="0" y="6.5" width="92" height="1" fill="url(#al-l)" transform="matrix(-1 0 0 1 220 0)"/><path d="M110 12C104 7.500 102 5.500 102 3.800C102 1.200 106.500.5 110 4.200C113.500.5 118 1.200 118 3.800C118 5.500 116 7.500 110 12Z" fill="#985662"/></svg>
       </div>
 
       <div class="piece" style="left: 17.2px; top: 5144.3px; width: 143.9px; height: 243.3px; z-index: 77;">
@@ -629,25 +585,24 @@ TUNG HOA CƯỚI</div>
           <div class="full-box" style="background: #ffffff; border-radius: 0 0 0 42px; border: 1px solid #e5dcd8;"></div>
         </div>
       </div>
-      <div class="piece" style="left: 167.1px; top: 5550.3px; width: 206.1px; height: 35px; z-index: 81;">
+      <div class="piece" style="left: 167.1px; top: 5545px; width: 206.1px; height: 40px; z-index: 81;">
         <div class="html-motion full-box" data-wait="1" data-kind="FadeInUp" style="--hc-dur: 1.6s;">
-          <div class="txt-box center" style="font-family: 'Great Vibes', cursive; font-size: 24.1px; font-weight: 400; line-height: 1.25; color: #a86e6e;">WHISPERS</div>
+          <div class="txt-box center" style="font-family: 'Great Vibes', cursive; font-size: 29px; font-weight: 400; line-height: 1.25; color: #985662;">Về chung một nhà</div>
         </div>
       </div>
-      <div class="piece" style="left: 167.1px; top: 5586.5px; width: 206.1px; height: 21px; z-index: 82;">
+      <div class="piece" style="left: 167.1px; top: 5595px; width: 206.1px; height: 20px; z-index: 82;">
         <div class="html-motion full-box" data-wait="1" data-kind="FadeInUp" style="--hc-dur: 1.6s;">
-          <div class="txt-box center" style="font-family: Taviraj, serif; font-size: 13px; font-weight: 700; line-height: 1.25; color: #625f5c;">AFFECTION</div>
+          <div class="txt-box center" style="font-family: Taviraj, serif; font-size: 12.5px; font-weight: 700; line-height: 1.25; color: #453836;">QUỲNH ANH &amp; ANH TUẤN</div>
         </div>
       </div>
-      <div class="piece" style="left: 167.1px; top: 5619.9px; width: 206.1px; height: 16px; z-index: 83;">
+      <div class="piece" style="left: 167.1px; top: 5620px; width: 206.1px; height: 20px; z-index: 83;">
         <div class="html-motion full-box" data-wait="1" data-kind="FadeInUp" style="--hc-dur: 1.6s;">
-          <div class="txt-box center" style="font-family: Taviraj, serif; font-size: 9.3px; font-weight: 400; line-height: 1.25; color: #8c827a;">TWO HEARTS ONE LOVE</div>
+          <div class="txt-box center" style="font-family: Taviraj, serif; font-size: 13.5px; font-weight: 700; line-height: 1.25; color: #8a4250;">17 . 01 . 2027</div>
         </div>
       </div>
 
-      <div class="piece" style="left: 181px; top: 5716px; width: 1px; height: 66px; z-index: 84; background: #c5a59e;"></div>
-      <div class="piece" style="left: 181px; top: 5782.4px; width: 12px; height: 12px; transform: rotate(45deg); transform-origin: left top; z-index: 85;">
-        <div class="full-box" style="background: #c5a59e;"></div>
+      <div class="piece" style="left: 85px; top: 5731px; width: 220px; height: 14px; z-index: 76;">
+        <svg viewBox="0 0 220 14" width="100%" height="100%" aria-hidden="true" style="display: block;"><defs><linearGradient id="al-l2"><stop stop-color="#b98274" stop-opacity="0"/><stop offset="1" stop-color="#b98274"/></linearGradient></defs><rect x="0" y="6.5" width="92" height="1" fill="url(#al-l2)"/><rect x="0" y="6.5" width="92" height="1" fill="url(#al-l2)" transform="matrix(-1 0 0 1 220 0)"/><path d="M110 12C104 7.500 102 5.500 102 3.800C102 1.200 106.500.5 110 4.200C113.500.5 118 1.200 118 3.800C118 5.500 116 7.500 110 12Z" fill="#985662"/></svg>
       </div>
 
       <!-- ==================== SECTION 7 (s9: y 5805.4..6503.9) ==================== -->
@@ -670,14 +625,14 @@ TUNG HOA CƯỚI</div>
       </div>
 
       <!-- ==================== SECTION 8 (s10: y 6600.3..7310.8) ==================== -->
-      <div class="piece" style="left: 13.9px; top: 6600.3px; width: 362.1px; height: 50px; z-index: 87;">
+      <div class="piece" style="left: 13.9px; top: 6590px; width: 362.1px; height: 64px; z-index: 87;">
         <div class="html-motion full-box" data-wait="1" data-kind="FadeInUp" style="--hc-dur: 1.6s;">
-          <div class="txt-box center" style="font-family: Taviraj, serif; font-size: 11.1px; font-weight: 400; line-height: 1.5; color: #625f5c; white-space: pre-wrap;">Vui lòng xác nhận sự tham dự của bạn để chúng mình chuẩn bị đón tiếp một cách chu đáo nhất.
+          <div class="txt-box center" style="font-family: Taviraj, serif; font-size: 13.5px; font-weight: 500; line-height: 1.5; color: #453836; white-space: pre-wrap;">Vui lòng xác nhận sự tham dự của bạn để chúng mình chuẩn bị đón tiếp một cách chu đáo nhất.
 Trân trọng cảm ơn!</div>
         </div>
       </div>
 
-      <div class="piece" style="left: 13.9px; top: 6666px; width: 362.1px; height: 270px; z-index: 88;">
+      <div class="piece" style="left: 13.9px; top: 6662px; width: 362.1px; height: 286px; z-index: 88;">
         <div class="html-motion full-box" data-wait="1" data-kind="FadeInUp" style="--hc-dur: 1.6s;">
           <div class="s10-rsvp-card">
             <div class="rsvp-corner tl"></div>
@@ -727,7 +682,7 @@ Trân trọng cảm ơn!</div>
 
       <div class="piece" style="left: 18.6px; top: 7243.8px; width: 352.9px; height: 67px; z-index: 91;">
         <div class="html-motion full-box" data-wait="1" data-kind="FadeInUp" style="--hc-dur: 1.6s;">
-          <div class="txt-box center" style="font-family: 'Great Vibes', cursive; font-size: 50.1px; font-weight: 400; line-height: 1.25; color: #a86e6e;">Thank you!</div>
+          <div class="txt-box center" style="font-family: 'Great Vibes', cursive; font-size: 50.1px; font-weight: 400; line-height: 1.25; color: #985662;">Thank you!</div>
         </div>
       </div>
     </main>
@@ -770,7 +725,7 @@ Trân trọng cảm ơn!</div>
     <form id="wishes-form" class="sheet-body">
       <input type="text" id="wish-author-input" class="sheet-input" placeholder="Tên của bạn*" required />
       <div class="wish-chips" id="wish-chips"></div>
-      <textarea id="wish-text-input" class="sheet-textarea" rows="3" maxlength="280" placeholder="Viết lời chúc tốt đẹp gửi đến Minh Quân & Thu Hà..." required></textarea>
+      <textarea id="wish-text-input" class="sheet-textarea" rows="3" maxlength="280" placeholder="Viết lời chúc tốt đẹp gửi đến Quỳnh Anh & Anh Tuấn..." required></textarea>
       <button type="submit" class="sheet-submit">Gửi lời chúc</button>
     </form>
   </dialog>
@@ -782,16 +737,10 @@ Trân trọng cảm ơn!</div>
       <button type="button" class="sheet-close" data-close="gift-dialog" aria-label="Đóng">✕</button>
     </div>
     <div class="sheet-body gift-modal-body">
-      <img
-        id="vietqr-img"
-        src="https://img.vietqr.io/image/vcb-1026888888-qr_only.png?accountName=NGUYEN+VAN+A&addInfo=TANG+QUA"
-        alt="Mã VietQR mừng cưới"
-        class="vietqr-img"
-      />
-      <p class="bank-name">Vietcombank</p>
-      <p class="bank-acc">1026888888</p>
-      <p class="bank-owner">NGUYEN VAN A</p>
-      <div class="gift-modal-actions">
+      <p class="share-desc">Sự hiện diện của quý vị là niềm vinh hạnh cho gia đình chúng tôi.<br />Rất hân hạnh được đón tiếp!</p>
+      <!-- Chưa có tài khoản nhận mừng: điền STK, tên, ảnh VietQR rồi bỏ class hidden -->
+      <img id="vietqr-img" alt="Mã VietQR mừng cưới" class="vietqr-img hidden" />
+      <div class="gift-modal-actions hidden">
         <button type="button" id="copy-stk-btn" class="sheet-btn-outline">Sao chép STK</button>
         <button type="button" id="download-qr-btn" class="sheet-submit">Tải mã QR</button>
       </div>
@@ -805,9 +754,12 @@ Trân trọng cảm ơn!</div>
       <button type="button" class="sheet-close" data-close="share-dialog" aria-label="Đóng">✕</button>
     </div>
     <div class="sheet-body gift-modal-body">
-      <img id="share-qr-img" src="" alt="Mã QR chia sẻ thiệp" class="vietqr-img" />
-      <p class="share-desc">Quét mã QR hoặc sao chép liên kết để chia sẻ thiệp cưới</p>
+      <label for="share-guest" class="share-label owner-only hidden">Tên khách mời</label>
+      <input type="text" id="share-guest" class="sheet-input owner-only hidden" maxlength="60" autocomplete="off" placeholder="Ví dụ: Anh Minh và chị Hoa" />
+      <img id="share-qr-img" alt="Mã QR chia sẻ thiệp" class="vietqr-img" />
+      <p class="share-desc" id="share-desc" aria-live="polite"></p>
       <button type="button" id="copy-url-btn" class="sheet-submit">Sao chép liên kết</button>
+      <a id="owner-sheet" class="owner-only hidden" target="_blank" rel="noopener">Xem danh sách khách tham dự</a>
     </div>
   </dialog>
 

@@ -1,0 +1,3 @@
+{
+  "rewrites": [{ "source": "/18091999&12082002", "destination": "/index.html" }]
+}
