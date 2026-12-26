@@ -1,4 +1,7 @@
 {
   "trailingSlash": false,
-  "rewrites": [{ "source": "/18091999:rest(.*)", "destination": "/index.html" }]
+  "rewrites": [
+    { "source": "/18091999:rest(.*)", "destination": "/index.html" },
+    { "source": "/12082002:rest(.*)", "destination": "/le-thanh-hon/index.html" }
+  ]
 }

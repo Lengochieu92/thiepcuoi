@@ -1,0 +1,74 @@
+/* Màn phong bì, lấy từ ../styles.css của thiệp Báo Hỷ và đổi sang tông xanh */
+/* Intro: phong bì mở ra ảnh cưới */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(130% 90% at 18% 8%, #ffffff00 35%, #7a705033 100%), #fbfbf6 url(anh/giay.webp) 0 0 / 190px;
+  transition: opacity 0.5s ease;
+}
+.intro.is-closing { opacity: 0; pointer-events: none; }
+/* --u = 1/390 bề ngang thiệp, giới hạn theo chiều cao để màn thấp không bị cắt */
+.in-stage { --u: min(100vw / 390, 450px / 390, 100vh / 760); position: relative; width: calc(390 * var(--u)); height: calc(740 * var(--u)); }
+/* Safari, Zalo: 100vh tính cả phần thanh địa chỉ che mất, nên dùng chiều cao nhìn thấy thật */
+@supports (height: 100svh) { .in-stage { --u: min(100vw / 390, 450px / 390, 100svh / 760); } }
+.in-env { position: absolute; z-index: 1; left: calc(25 * var(--u)); top: calc(170 * var(--u)); width: calc(340 * var(--u)); height: calc(230 * var(--u)); padding: 0; border: 0; background: none; cursor: pointer; }
+/* bóng đổ xuống phải: bóng sát mép đậm, bóng xa nhạt và rộng */
+.in-env::before { content: ""; position: absolute; inset: 0; border-radius: 4px; box-shadow: 1px 2px 2px #14261a80, 5px 9px 9px #14261a59, 14px 24px 28px #14261a59, 26px 46px 60px #14261a40; }
+.in-env:focus-visible { outline: 3px solid #42683a; outline-offset: 6px; }
+.in-env { perspective: calc(1150 * var(--u)); }
+.in-env > * { position: absolute; }
+.in-back, .in-front { inset: 0; width: 100%; height: 100%; }
+.in-back { z-index: 1; }
+.in-front { z-index: 4; }
+.in-flap { left: 0; top: 0; width: 100%; height: calc(150 * var(--u)); z-index: 5; transform-origin: 50% 0; filter: drop-shadow(1px 2px 1px #06140bb3) drop-shadow(4px 8px 8px #06140b8c); transition: transform 0.86s 0.22s cubic-bezier(0.45, 0.05, 0.3, 1), z-index 0s 0.62s; }
+.in-photo { z-index: 3; width: 49%; height: 94%; top: 3%; padding: calc(5 * var(--u)); background: #fff; opacity: 0; box-shadow: 0 4px 12px rgba(20, 40, 14, 0.35); transition: transform 1.12s 0.86s cubic-bezier(0.22, 0.8, 0.25, 1), opacity 0.01s 0.6s; }
+.in-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.in-p1 { left: 14%; }
+.in-p2 { right: 14%; }
+.in-seal { z-index: 6; left: calc(50% - 36 * var(--u)); top: calc(108 * var(--u)); width: calc(72 * var(--u)); height: calc(72 * var(--u)); filter: drop-shadow(1px 2px 1px #03100899) drop-shadow(4px 7px 6px #031008a6); transition: transform 0.42s ease-out, opacity 0.26s 0.18s ease-in; }
+.in-env:hover .in-seal { scale: 1.04; }
+.in-fl { position: absolute; pointer-events: none; z-index: 7; }
+.in-fl1 { left: calc(-32 * var(--u)); top: calc(292 * var(--u)); width: calc(226 * var(--u)); filter: drop-shadow(2px 4px 2px #0b1c1066) drop-shadow(8px 15px 11px #0b1c1073); }
+.in-fl2 { right: calc(-34 * var(--u)); top: calc(88 * var(--u)); width: calc(168 * var(--u)); filter: drop-shadow(2px 4px 2px #0b1c1066) drop-shadow(8px 15px 11px #0b1c1073); }
+.in-tag { position: absolute; right: calc(2 * var(--u)); top: calc(376 * var(--u)); width: calc(192 * var(--u)); z-index: 0; filter: drop-shadow(2px 3px 2px #3a2f2a4d) drop-shadow(8px 15px 14px #3a2f2a59); }
+.in-tag img { display: block; width: 100%; }
+.in-hint { position: absolute; left: calc(27 * var(--u)); top: calc(166 * var(--u)); transform: translateY(-100%); z-index: 0; font-size: 15px; line-height: 1.35; color: #35562c; transition: opacity 0.3s; }
+.in-text { position: absolute; left: 0; right: 0; top: calc(608 * var(--u)); text-align: center; font-size: calc(17 * var(--u)); line-height: 1.5; color: #2f5126; }
+.in-cd { display: flex; justify-content: center; gap: calc(8 * var(--u)); margin-top: calc(9 * var(--u)); }
+.in-cd div { width: calc(66 * var(--u)); padding: calc(7 * var(--u)) 0 calc(6 * var(--u)); border-radius: calc(5 * var(--u)); background: linear-gradient(#2f6b3b, #1f4d29); color: #fff; box-shadow: inset 0 1px 0 #ffffff33, 1px 2px 2px #14261a59, 5px 9px 12px #14261a4d; }
+.in-cd b { display: block; font-size: calc(27 * var(--u)); line-height: 1.15; font-variant-numeric: tabular-nums; }
+.in-cd span { display: block; font-size: max(11px, calc(11 * var(--u))); line-height: 1.3; }
+
+.intro.is-open .in-hint { opacity: 0; }
+@media (max-height: 480px) { .in-hint { display: none; } }
+/* Hoa dạt ra để không che mặt trong ảnh */
+.in-fl2 { transition: transform 1.1s 0.7s cubic-bezier(0.22, 0.8, 0.25, 1); }
+.intro.is-open .in-fl2 { transform: translate(40%, 44%) rotate(24deg); }
+/* Sáp liền một khối; chạm vào mới đổi sang hai nửa rồi tách ra */
+.in-seal.l, .in-seal.r { visibility: hidden; }
+.in-seal.l { clip-path: polygon(0 0, 53% 0, 49% 14%, 55% 27%, 46% 41%, 53% 55%, 45% 70%, 52% 84%, 48% 100%, 0 100%); }
+.in-seal.r { clip-path: polygon(100% 0, 53% 0, 49% 14%, 55% 27%, 46% 41%, 53% 55%, 45% 70%, 52% 84%, 48% 100%, 100% 100%); }
+.intro.is-open .in-seal.whole { visibility: hidden; }
+.intro.is-open .in-seal.l, .intro.is-open .in-seal.r { visibility: visible; opacity: 0; }
+.intro.is-open .in-seal.l { transform: translate(-13%, 10%) rotate(-12deg); }
+.intro.is-open .in-seal.r { transform: translate(13%, 10%) rotate(12deg); }
+.intro.is-open .in-flap { transform: rotateX(180deg); z-index: 2; }
+.intro.is-open .in-photo { opacity: 1; }
+.intro.is-open .in-p1 { transform: translate(-20%, -76%) rotate(-10deg); }
+.intro.is-open .in-p2 { transform: translate(20%, -76%) rotate(10deg); }
+
+/* Bóng cành lá đung đưa phủ lên cả nền lẫn phong bì */
+.in-bong { position: absolute; z-index: 10; inset: -6% -8%; background: url(anh/bong-la.webp) 0 0 / cover no-repeat; pointer-events: none; transform-origin: 0 0; animation: in-dua 9s ease-in-out infinite alternate; transition: opacity 1.2s; }
+.intro.is-open .in-bong { opacity: .4; }
+@keyframes in-dua { from { transform: rotate(-1.1deg) translate(-.6%, -.4%); } to { transform: rotate(1.3deg) translate(.8%, .7%); } }
+
+.splash-skip-btn { position: absolute; top: 14px; left: 14px; z-index: 12; min-height: 40px; padding: 5px 16px; border-radius: 9999px; border: 1px solid #a9bf9f; background: #fff; color: #35562c; font-family: inherit; font-size: 14px; cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) {
+  .in-seal, .in-flap, .in-photo, .in-fl2 { transition-duration: 0.01s !important; transition-delay: 0s !important; }
+}
+.in-cd b { font: 400 calc(29 * var(--u))/1.15 "Viaoda Libre", serif; }
